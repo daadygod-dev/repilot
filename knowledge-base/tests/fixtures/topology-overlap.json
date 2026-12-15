@@ -1,0 +1,42 @@
+{
+  "topology_id": "TOP-FIX-OVERLAP-001",
+  "target_packet_tracer_version": "9.0.1",
+  "devices": [
+    {
+      "id": "D1",
+      "device_id": "PT-ROUTER-GENERIC",
+      "name": "R1",
+      "interfaces": [
+        {
+          "name": "G0/0",
+          "ipv4_address": "192.0.2.1",
+          "prefix_length": 24,
+          "vlan_id": null
+        },
+        {
+          "name": "G0/1",
+          "ipv4_address": "192.0.2.129",
+          "prefix_length": 25,
+          "vlan_id": null
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "segments": [
+    {
+      "id": "S1",
+      "name": "lan-a",
+      "kind": "subnet",
+      "vlan_id": null,
+      "ipv4_prefix": "192.0.2.0/24"
+    },
+    {
+      "id": "S2",
+      "name": "lan-b",
+      "kind": "subnet",
+      "vlan_id": null,
+      "ipv4_prefix": "192.0.2.128/25"
+    }
+  ]
+}

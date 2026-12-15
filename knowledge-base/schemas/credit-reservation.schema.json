@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://packet-tracer-generator.local/schemas/credit-reservation.schema.json",
+  "title": "Credit reservation",
+  "description": "An atomic hold of generation credits for one job. Created in the same transaction as the balance debit and its ledger entry.",
+  "type": "object",
+  "required": [
+    "reservation_id",
+    "account_id",
+    "job_id",
+    "amount",
+    "status",
+    "idempotency_key",
+    "request_hash",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "reservation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "account_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "amount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "reserved",
+        "consumed",
+        "released",
+        "expired"
+      ]
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 8
+    },
+    "request_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finalized_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "ledger_entry_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

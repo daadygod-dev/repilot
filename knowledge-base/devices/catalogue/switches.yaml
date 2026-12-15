@@ -1,0 +1,33 @@
+# Switch and multilayer-switch catalogue records.
+- device_id: PT-SWITCH-GENERIC
+  display_name: "Switch device category"
+  packet_tracer_model: "unknown"
+  category: switch
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Switches are listed as a Packet Tracer device category."
+  notes: "Exact model, port count and VLAN/trunk command support must be captured. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]
+- device_id: PT-MULTILAYER-SWITCH-GENERIC
+  display_name: "Multilayer switch device category"
+  packet_tracer_model: "unknown"
+  category: multilayer_switch
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Multilayer switching is listed in the supported protocol summary, with substantial modeling limitations."
+  notes: "Inter-VLAN routing and SVI support per model are unknown. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]

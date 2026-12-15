@@ -1,0 +1,16 @@
+{
+  "exporter_version": "0.1.0-spec",
+  "generation_id": "GEN-FIX-001",
+  "status": "blocked",
+  "outputs": [],
+  "error": {
+    "code": "EXPORT_BACKEND_UNAVAILABLE",
+    "message": "No authorized Packet Tracer export backend is configured; no file was generated."
+  },
+  "disclosures": [
+    "Specification fixture only. No .pkt or .pka artifact exists.",
+    "Commercial use requires Cisco authorization and legal review."
+  ],
+  "started_at": "2026-12-15T00:00:00Z",
+  "finished_at": "2026-12-15T00:00:01Z"
+}

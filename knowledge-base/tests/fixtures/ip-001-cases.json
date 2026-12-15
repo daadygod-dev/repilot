@@ -1,0 +1,53 @@
+[
+  {
+    "case": "unique_addresses",
+    "routing_domain": "rd1",
+    "interfaces": [
+      {
+        "device": "R1",
+        "interface": "G0/0",
+        "ipv4": "192.0.2.1"
+      },
+      {
+        "device": "R2",
+        "interface": "G0/0",
+        "ipv4": "192.0.2.2"
+      }
+    ],
+    "expected": "pass"
+  },
+  {
+    "case": "duplicate_address",
+    "routing_domain": "rd1",
+    "interfaces": [
+      {
+        "device": "R1",
+        "interface": "G0/0",
+        "ipv4": "192.0.2.1"
+      },
+      {
+        "device": "R2",
+        "interface": "G0/0",
+        "ipv4": "192.0.2.1"
+      }
+    ],
+    "expected": "fail"
+  },
+  {
+    "case": "unassigned_interface",
+    "routing_domain": "rd1",
+    "interfaces": [
+      {
+        "device": "R1",
+        "interface": "G0/0",
+        "ipv4": "192.0.2.1"
+      },
+      {
+        "device": "R1",
+        "interface": "G0/1",
+        "ipv4": null
+      }
+    ],
+    "expected": "pass"
+  }
+]

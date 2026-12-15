@@ -1,0 +1,41 @@
+test_suite: output_format_entitlements
+cases:
+  - id: ENT-001
+    name: basic plan can generate pkt
+    account_entitlements: [pkt_generation]
+    requested_outputs: [pkt]
+    expected: allow
+  - id: ENT-002
+    name: basic plan cannot generate pka
+    account_entitlements: [pkt_generation]
+    requested_outputs: [pka]
+    expected:
+      deny: true
+      error_code: PLAN_UPGRADE_REQUIRED
+      generation_job_created: false
+  - id: ENT-003
+    name: upgraded plan can generate pka
+    account_entitlements: [pkt_generation, pka_generation]
+    requested_outputs: [pka]
+    expected: allow
+  - id: ENT-004
+    name: basic plan requesting both formats is rejected before generation
+    account_entitlements: [pkt_generation]
+    requested_outputs: [pkt, pka]
+    expected:
+      deny: true
+      error_code: PLAN_UPGRADE_REQUIRED
+      generation_job_created: false
+  - id: ENT-005
+    name: client cannot self-grant pka entitlement
+    account_entitlements: [pkt_generation]
+    client_claims: [pka_generation]
+    requested_outputs: [pka]
+    expected:
+      deny: true
+      error_code: PLAN_UPGRADE_REQUIRED
+  - id: ENT-006
+    name: upgraded entitlement allows retry
+    account_entitlements: [pkt_generation, pka_generation]
+    requested_outputs: [pka]
+    expected: allow

@@ -1,0 +1,75 @@
+{
+  "ir_version": "1.0",
+  "generation_id": "GEN-FIX-002",
+  "target": {
+    "packet_tracer_version": "9.0.1",
+    "output_formats": ["pkt"],
+    "compatibility_profile_id": "CP-9.0.1"
+  },
+  "request": {
+    "request_id": "REQ-FIX-002",
+    "requirements_ref": "REQ-OBJ-FIX-002",
+    "assumptions": ["Negative fixture: dangling link endpoint"],
+    "open_questions": []
+  },
+  "sites": [],
+  "devices": [
+    {
+      "id": "D1",
+      "site_id": null,
+      "catalogue_id": "PT-PC-DESKTOP-GENERIC",
+      "display_name": "PC1",
+      "role": "pc",
+      "model_name": null,
+      "interfaces": [
+        {
+          "id": "D1-Fa0",
+          "name": "Fa0",
+          "media": "copper",
+          "mode": "access",
+          "ipv4": {"address": "192.0.2.10", "prefix_length": 24},
+          "vlan_id": null,
+          "connected_link_id": "L1",
+          "module_id": null,
+          "compatibility_status": "unknown"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "L1",
+      "a_device": "D1",
+      "a_interface": "D1-Fa0",
+      "b_device": "D9",
+      "b_interface": "D9-Fa0",
+      "media": "copper",
+      "link_type": "ethernet"
+    }
+  ],
+  "segments": [],
+  "addressing": {"ipv4_networks": []},
+  "services": {
+    "dhcp_pools": [],
+    "nat_rules": [],
+    "acls": [],
+    "routing": {"static_routes": [], "ospf_processes": []},
+    "wireless": []
+  },
+  "validation": {
+    "report_id": "VAL-FIX-002",
+    "status": "fail",
+    "blocking_rule_ids": ["TOP-001"],
+    "findings_count": 1
+  },
+  "commercial": {
+    "entitlement_decision_id": "ENTDEC-FIX-002",
+    "credit_reservation_id": null
+  },
+  "provenance": {
+    "created_at": "2026-12-15T00:00:00Z",
+    "generator": "qa-fixture",
+    "source_llm_provider": null,
+    "notes": ["Negative fixture: the link references a device that does not exist."]
+  }
+}

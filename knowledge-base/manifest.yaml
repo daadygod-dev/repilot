@@ -1,0 +1,104 @@
+knowledge_base:
+  name: packet-tracer-networking-kb
+  version: 0.5.0
+  status: consolidated
+  scope: packet-tracer-only
+  product_scope: "Generate Cisco Packet Tracer .pkt and .pka files only; no live network lab automation."
+  supported_major_families: ["8.x", "9.x"]
+  supported_outputs:
+    - pkt
+    - pka
+  target_versions:
+    - version: "8.2.2"
+      family: "8.x"
+      status: "initial_test_target"
+      evidence_status: "to_be_tested"
+      pkt_status: "not_tested"
+      pka_status: "not_tested"
+    - version: "9.0.0"
+      family: "9.x"
+      status: "initial_test_target"
+      evidence_status: "to_be_tested"
+      pkt_status: "not_tested"
+      pka_status: "not_tested"
+    - version: "9.0.1"
+      family: "9.x"
+      status: "initial_test_target"
+      evidence_status: "to_be_tested"
+      pkt_status: "not_tested"
+      pka_status: "not_tested"
+  excluded:
+    - live_device_provisioning
+    - real_hardware_deployment
+    - cloud_lab_automation
+  compatibility_statuses:
+    - verified
+    - documented
+    - unsupported
+    - unknown
+    - not_tested
+  policy:
+    compatibility_is_exact_versioned: true
+    unknown_features_may_be_generated: false
+    llm_may_self_certify_network: false
+    commercial_release_requires_cisco_authorization: true
+    knowledge_base_is_llm_provider_independent: true
+    no_fabricated_cisco_references: true
+  layout:
+    - docs
+    - skills
+    - guides
+    - validations
+    - devices
+    - compatibility
+    - schemas
+    - commercial
+    - sources
+    - tests
+  governance:
+    source_archives: archives/ARCHIVE-PROVENANCE.txt
+    audit_report: docs/knowledge-base-audit.md
+    consolidation_report: docs/consolidation-report.md
+    test_report: docs/test-report.md
+    unverified_capabilities: docs/unverified-capabilities.md
+    inventories: docs/inventories/
+    open_decisions: docs/open-decisions.md
+    compatibility_research: docs/packet-tracer-compatibility-research.md
+    file_generation_feasibility: docs/file-generation-feasibility.md
+    generation_architecture: docs/generation-architecture.md
+    intermediate_representation_spec: docs/intermediate-representation-spec.md
+    acceptance_testing_plan: docs/acceptance-testing-plan.md
+    generation_roadmap: docs/generation-roadmap.md
+    qa_runner: tests/qa/run_kb_checks.py
+
+commercial_features:
+  pkt_generation:
+    entitlement: pkt_generation
+    default_access: free
+    status: enabled_by_default
+  pka_generation:
+    entitlement: pka_generation
+    default_access: upgraded_plan
+    status: paid_feature
+    enforcement: backend_required
+
+usage_credits:
+  enabled: true
+  free_plan:
+    allowance_per_cycle: null # Product decision required; do not invent a value.
+    reset_policy: null # Choose calendar_month or signup_anniversary before launch.
+    rollover: false
+    exhaustion_behavior: block_generation_until_reset_or_upgrade
+  paid_plan:
+    allowance_per_cycle: null # Product decision required.
+    overage_policy: null # Product decision required.
+  operation_costs:
+    pkt_generation: null # Product decision required.
+    pka_generation: null # Product decision required.
+  accounting:
+    reservation_required: true
+    atomic_updates_required: true
+    idempotency_required: true
+    usage_ledger_required: true
+    server_side_enforcement_required: true
+    failed_job_refund_policy: null # Product decision required.

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Packet Tracer topology",
+  "type": "object",
+  "required": [
+    "topology_id",
+    "target_packet_tracer_version",
+    "devices",
+    "links",
+    "segments"
+  ],
+  "properties": {
+    "topology_id": {
+      "type": "string"
+    },
+    "target_packet_tracer_version": {
+      "type": "string"
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "device_id",
+          "name",
+          "interfaces"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "device_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "ipv4_address": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "prefix_length": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 32
+                },
+                "vlan_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 4094
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "a_device",
+          "a_interface",
+          "b_device",
+          "b_interface",
+          "media"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "a_device": {
+            "type": "string"
+          },
+          "a_interface": {
+            "type": "string"
+          },
+          "b_device": {
+            "type": "string"
+          },
+          "b_interface": {
+            "type": "string"
+          },
+          "media": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "vlan",
+              "subnet",
+              "wan",
+              "other"
+            ]
+          },
+          "vlan_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 4094
+          },
+          "ipv4_prefix": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

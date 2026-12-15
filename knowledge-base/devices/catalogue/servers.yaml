@@ -1,0 +1,17 @@
+# Server catalogue records.
+- device_id: PT-SERVER-GENERIC
+  display_name: "Server host device category"
+  packet_tracer_model: "unknown"
+  category: server
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Servers are listed among hosts; menu-based configuration of DHCP, DNS, HTTP, TFTP, Syslog, AAA and NTP servers is documented."
+  notes: "Service support per model and release must be captured. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]

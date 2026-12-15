@@ -1,0 +1,55 @@
+# Validation rule test case specifications.
+# Each case declares the expected outcome (pass or fail) for one rule.
+# Cases marked "reference_executed" are exercised against fixtures by
+# tests/qa/run_kb_checks.py; the rest are specifications awaiting the backend
+# validator implementation. A declared case is not an executed test.
+suite: validation_rules
+cases:
+  - {id: VT-001, rule: IP-001, polarity: positive, expected: pass, description: "two interfaces with distinct addresses"}
+  - {id: VT-002, rule: IP-001, polarity: negative, expected: fail, description: "duplicate address in one routing domain"}
+  - {id: VT-003, rule: IP-002, polarity: positive, expected: pass, description: "host address inside its prefix"}
+  - {id: VT-004, rule: IP-002, polarity: negative, expected: fail, description: "address outside the intended subnet"}
+  - {id: VT-005, rule: IP-003, polarity: positive, expected: pass, description: "disjoint segments"}
+  - {id: VT-006, rule: IP-003, polarity: negative, expected: fail, description: "nested prefixes"}
+  - {id: VT-007, rule: IP-004, polarity: positive, expected: pass, description: "gateway is a usable host in the segment"}
+  - {id: VT-008, rule: IP-004, polarity: negative, expected: fail, description: "gateway outside the segment"}
+  - {id: VT-009, rule: TOP-001, polarity: positive, expected: pass, description: "all link endpoints resolve"}
+  - {id: VT-010, rule: TOP-001, polarity: negative, expected: fail, description: "link references an unknown device"}
+  - {id: VT-011, rule: TOP-002, polarity: positive, expected: pass, description: "one link on a single-connection interface"}
+  - {id: VT-012, rule: TOP-002, polarity: negative, expected: fail, description: "more links than the interface permits"}
+  - {id: VT-013, rule: TOP-003, polarity: positive, expected: pass, description: "unique device, link, segment and interface IDs"}
+  - {id: VT-014, rule: TOP-003, polarity: negative, expected: fail, description: "duplicate link ID"}
+  - {id: VT-015, rule: TOP-004, polarity: positive, expected: pass, description: "interface references a declared VLAN"}
+  - {id: VT-016, rule: TOP-004, polarity: negative, expected: fail, description: "interface references an undeclared VLAN"}
+  - {id: VT-017, rule: SW-001, polarity: positive, expected: pass, description: "access port on an existing VLAN"}
+  - {id: VT-018, rule: SW-001, polarity: negative, expected: fail, description: "access port on a missing VLAN"}
+  - {id: VT-019, rule: SW-002, polarity: positive, expected: pass, description: "dot1q at both trunk ends"}
+  - {id: VT-020, rule: SW-002, polarity: negative, expected: fail, description: "encapsulation mismatch"}
+  - {id: VT-021, rule: SW-003, polarity: positive, expected: pass, description: "matching native VLAN"}
+  - {id: VT-022, rule: SW-003, polarity: negative, expected: fail, description: "native VLAN mismatch"}
+  - {id: VT-023, rule: SW-004, polarity: positive, expected: pass, description: "no Layer 2 cycle"}
+  - {id: VT-024, rule: SW-004, polarity: negative, expected: fail, description: "cycle without loop-prevention evidence"}
+  - {id: VT-025, rule: RT-001, polarity: positive, expected: pass, description: "next hop on a connected subnet"}
+  - {id: VT-026, rule: RT-001, polarity: negative, expected: fail, description: "unreachable next hop"}
+  - {id: VT-027, rule: RT-002, polarity: positive, expected: pass, description: "unique OSPF router IDs"}
+  - {id: VT-028, rule: RT-002, polarity: negative, expected: fail, description: "duplicate OSPF router ID"}
+  - {id: VT-029, rule: RT-003, polarity: positive, expected: pass, description: "matching area on both ends"}
+  - {id: VT-030, rule: RT-003, polarity: negative, expected: fail, description: "area mismatch across a link"}
+  - {id: VT-031, rule: SVC-001, polarity: positive, expected: pass, description: "disjoint DHCP pools"}
+  - {id: VT-032, rule: SVC-001, polarity: negative, expected: fail, description: "overlapping DHCP pools"}
+  - {id: VT-033, rule: SVC-002, polarity: positive, expected: pass, description: "DHCP gateway inside the pool subnet"}
+  - {id: VT-034, rule: SVC-002, polarity: negative, expected: fail, description: "DHCP gateway outside the pool subnet"}
+  - {id: VT-035, rule: SVC-003, polarity: positive, expected: pass, description: "distinct NAT inside/outside interfaces"}
+  - {id: VT-036, rule: SVC-003, polarity: negative, expected: fail, description: "one interface labeled inside and outside"}
+  - {id: VT-037, rule: DEV-001, polarity: positive, expected: pass, description: "documented device is allowed with disclosure"}
+  - {id: VT-038, rule: DEV-001, polarity: negative, expected: fail, description: "unknown device is blocked"}
+  - {id: VT-039, rule: IF-001, polarity: positive, expected: pass, description: "interface exists in the catalogue record"}
+  - {id: VT-040, rule: IF-001, polarity: negative, expected: fail, description: "interface absent from the catalogue record"}
+  - {id: VT-041, rule: CFG-001, polarity: positive, expected: pass, description: "all configuration references resolve"}
+  - {id: VT-042, rule: CFG-001, polarity: negative, expected: fail, description: "ACL applied but never defined"}
+  - {id: VT-043, rule: OUT-001, polarity: positive, expected: pass, description: "entitled account requests pkt"}
+  - {id: VT-044, rule: OUT-001, polarity: negative, expected: fail, description: "client-claimed entitlement only"}
+  - {id: VT-045, rule: OUT-002, polarity: positive, expected: pass, description: "upgraded account requests pka"}
+  - {id: VT-046, rule: OUT-002, polarity: negative, expected: fail, description: "free account requests pka"}
+  - {id: VT-047, rule: OUT-003, polarity: positive, expected: pass, description: "exact version present in the matrix"}
+  - {id: VT-048, rule: OUT-003, polarity: negative, expected: fail, description: "family label instead of an exact version"}

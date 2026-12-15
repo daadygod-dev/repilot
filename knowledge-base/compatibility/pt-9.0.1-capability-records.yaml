@@ -1,0 +1,162 @@
+# Capability evidence records for Packet Tracer 9.0.1.
+# Every record separates documented support from tested behavior.
+# No record is verified; test_ids stay empty until an acceptance test exists.
+records_meta:
+  packet_tracer_version: "9.0.1"
+  captured_at: "2026-12-15"
+  evidence_policy: "docs/inventories and sources/source-register.md"
+  status_vocabulary: [verified, documented, unsupported, unknown, not_tested]
+
+records:
+  - capability_id: CAP-STATIC-ROUTING
+    area: routing
+    device_scope: "IOS 15 router family; per-model mapping unverified"
+    capability: "Static and default routing"
+    evidence_sources: [SRC-PT-HELP-901, SRC-PT-HELP-001]
+    evidence_status: documented
+    known_limitations: "Router CLI is a simplified IOS model. Per-model command acceptance untested."
+    test_ids: []
+  - capability_id: CAP-OSPF
+    area: routing
+    device_scope: "Routers and multilayer switches; per-model mapping unverified"
+    capability: "Single-area and multi-area OSPF"
+    evidence_sources: [SRC-PT-HELP-901, SRC-PT-SAMPLES-901]
+    evidence_status: documented
+    known_limitations: "Listed in the protocol summary and in the CLI tree; shipped OSPF sample files exist. Behavior and convergence untested."
+    test_ids: []
+  - capability_id: CAP-EIGRP
+    area: routing
+    device_scope: "Router family; per-model mapping unverified"
+    capability: "EIGRP"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-SAMPLES-901]
+    evidence_status: documented
+    known_limitations: "Documented protocol; shipped EIGRP samples. Per-device support untested."
+    test_ids: []
+  - capability_id: CAP-RIP
+    area: routing
+    device_scope: "Router family; per-model mapping unverified"
+    capability: "RIPv1 and RIPv2"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-SAMPLES-901]
+    evidence_status: documented
+    known_limitations: "Documented protocol; shipped RIP samples. Per-device support untested."
+    test_ids: []
+  - capability_id: CAP-BGP
+    area: routing
+    device_scope: "Router family; per-model mapping unverified"
+    capability: "BGP"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-HELP-901]
+    evidence_status: documented
+    known_limitations: "Listed in the protocol summary and CLI tree. No shipped BGP sample confirmed. Untested."
+    test_ids: []
+  - capability_id: CAP-VLAN-TRUNK
+    area: switching
+    device_scope: "Switch family; per-model mapping unverified"
+    capability: "VLANs, 802.1Q, trunking, VTP, DTP"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-HELP-901]
+    evidence_status: documented
+    known_limitations: "Simplified switch IOS. Port counts and VLAN limits per model unknown."
+    test_ids: []
+  - capability_id: CAP-STP
+    area: switching
+    device_scope: "Switch family"
+    capability: "STP/RSTP"
+    evidence_sources: [SRC-PT-HELP-001]
+    evidence_status: documented
+    known_limitations: "Official help marks substantial modeling limitations. Do not assume real convergence or timers."
+    test_ids: []
+  - capability_id: CAP-DHCP
+    area: services
+    device_scope: "Servers, routers and switches; per-device roles unverified"
+    capability: "DHCP and DHCPv6"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-SAMPLES-901, SRC-PT-HELP-901]
+    evidence_status: documented
+    known_limitations: "Shipped DHCP samples and help exist. Server/relay support per device untested."
+    test_ids: []
+  - capability_id: CAP-DNS
+    area: services
+    device_scope: "Servers; per-model mapping unverified"
+    capability: "DNS server"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-SAMPLES-901]
+    evidence_status: documented
+    known_limitations: "Shipped DNS samples. Record types and limits untested."
+    test_ids: []
+  - capability_id: CAP-NAT
+    area: services
+    device_scope: "Routers, ASA and wireless routers; per-device mapping unverified"
+    capability: "Static NAT, dynamic NAT, PAT/overload, NATv6"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-SAMPLES-901]
+    evidence_status: documented
+    known_limitations: "Shipped NAT samples. Interface-role behavior untested."
+    test_ids: []
+  - capability_id: CAP-ACL
+    area: security
+    device_scope: "Routers, switches and ASA; per-device mapping unverified"
+    capability: "Standard, extended, and named ACLs"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-HELP-901]
+    evidence_status: documented
+    known_limitations: "Simplified IOS model. Wildcard and named-ACL behavior untested."
+    test_ids: []
+  - capability_id: CAP-WIRELESS
+    area: wireless
+    device_scope: "Access points, wireless routers, WLC, hosts"
+    capability: "802.11 a/b/g/n association and wireless configuration"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-HELP-901]
+    evidence_status: documented
+    known_limitations: "Substantial modeling limitations. No RF coverage, interference or throughput claims."
+    test_ids: []
+  - capability_id: CAP-IPV6
+    area: addressing
+    device_scope: "Routers, switches, hosts"
+    capability: "IPv6, DHCPv6, SLAAC, RIPng/OSPFv3/EIGRPv6 in supported subsets"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-SAMPLES-901]
+    evidence_status: documented
+    known_limitations: "Official help marks substantial modeling limitations for IPv6. Sample files exist. Untested."
+    test_ids: []
+  - capability_id: CAP-HSRP
+    area: routing
+    device_scope: "Multilayer switches/routers; per-model mapping unverified"
+    capability: "HSRP"
+    evidence_sources: [SRC-PT-SAMPLES-901]
+    evidence_status: documented
+    known_limitations: "Shipped HSRP sample files. CLI and per-device support untested."
+    test_ids: []
+  - capability_id: CAP-VPN-IPSEC
+    area: security
+    device_scope: "Routers/ASA; per-model mapping unverified"
+    capability: "IPsec, GRE, ISAKMP"
+    evidence_sources: [SRC-PT-HELP-001, SRC-PT-SAMPLES-901]
+    evidence_status: documented
+    known_limitations: "Documented protocol list and VPN samples. Untested."
+    test_ids: []
+  - capability_id: CAP-FRAME-RELAY
+    area: wan
+    device_scope: "Routers/clouds"
+    capability: "Frame Relay"
+    evidence_sources: [SRC-PT-HELP-001]
+    evidence_status: documented
+    known_limitations: "Substantial modeling limitations. Untested."
+    test_ids: []
+  - capability_id: CAP-EXAPP-IPC
+    area: extensibility
+    device_scope: "Packet Tracer application"
+    capability: "ExApp/Script Module IPC over PTMP, TCP port 39000"
+    evidence_sources: [SRC-PT-IPC-HELP-001, SRC-PT-IPC-API-001, SRC-PT-SCRIPT-001]
+    evidence_status: documented
+    known_limitations: "Requires Packet Tracer as the host. API reference header says 8.1.0. Commercial distribution and deployment require Cisco authorization."
+    test_ids: []
+  - capability_id: CAP-PKT-SAVE
+    area: file-generation
+    device_scope: "Packet Tracer application"
+    capability: "Programmatic file save through AppWindow.fileSave/fileSaveAs/fileSaveAsPkz/fileSaveToBytes"
+    evidence_sources: [SRC-PT-IPC-API-001]
+    evidence_status: documented
+    known_limitations: "API is documented; no ExApp was built or executed. Output validity must be acceptance-tested."
+    test_ids: []
+  - capability_id: CAP-PKA-ACTIVITY-FILE
+    area: file-generation
+    device_scope: "Packet Tracer application"
+    capability: "ActivityFile access to initial/answer/user/var networks, locking tree and scripts"
+    evidence_sources: [SRC-PT-IPC-API-001, SRC-PT-HELP-901]
+    evidence_status: documented
+    known_limitations: "The API reference states IPC-controlled activity creation via the Activity Wizard is not supported; some aspects can be manipulated through ActivityFile."
+    test_ids: []

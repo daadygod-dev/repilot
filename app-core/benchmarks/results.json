@@ -1,0 +1,191 @@
+{
+  "environment": {
+    "python": "3.15.0",
+    "platform": "Windows 11",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "repeats": 3,
+    "measured_at": "2026-12-15T14:14:13Z"
+  },
+  "sizes": [
+    {
+      "devices": 10,
+      "ir_bytes": 9660,
+      "stages": {
+        "json_parse": {
+          "median_ms": 0.572,
+          "peak_kib": 29.4
+        },
+        "ir_validation": {
+          "median_ms": 16.267,
+          "peak_kib": 7.2
+        },
+        "topology": {
+          "median_ms": 1.26,
+          "peak_kib": 22.4
+        },
+        "network_calculation": {
+          "median_ms": 0.79,
+          "peak_kib": 15.0
+        },
+        "configuration_planning": {
+          "median_ms": 1.947,
+          "peak_kib": 49.2
+        },
+        "validation": {
+          "median_ms": 2.28,
+          "peak_kib": 16.7
+        }
+      }
+    },
+    {
+      "devices": 50,
+      "ir_bytes": 48962,
+      "stages": {
+        "json_parse": {
+          "median_ms": 3.569,
+          "peak_kib": 160.9
+        },
+        "ir_validation": {
+          "median_ms": 87.674,
+          "peak_kib": 21.2
+        },
+        "topology": {
+          "median_ms": 6.133,
+          "peak_kib": 106.1
+        },
+        "network_calculation": {
+          "median_ms": 4.968,
+          "peak_kib": 74.0
+        },
+        "configuration_planning": {
+          "median_ms": 10.784,
+          "peak_kib": 288.0
+        },
+        "validation": {
+          "median_ms": 15.052,
+          "peak_kib": 73.1
+        }
+      }
+    },
+    {
+      "devices": 100,
+      "ir_bytes": 98116,
+      "stages": {
+        "json_parse": {
+          "median_ms": 6.379,
+          "peak_kib": 335.5
+        },
+        "ir_validation": {
+          "median_ms": 179.419,
+          "peak_kib": 44.2
+        },
+        "topology": {
+          "median_ms": 13.004,
+          "peak_kib": 232.1
+        },
+        "network_calculation": {
+          "median_ms": 13.747,
+          "peak_kib": 154.0
+        },
+        "configuration_planning": {
+          "median_ms": 28.353,
+          "peak_kib": 593.6
+        },
+        "validation": {
+          "median_ms": 46.298,
+          "peak_kib": 153.9
+        }
+      }
+    },
+    {
+      "devices": 250,
+      "ir_bytes": 248248,
+      "stages": {
+        "json_parse": {
+          "median_ms": 17.649,
+          "peak_kib": 861.4
+        },
+        "ir_validation": {
+          "median_ms": 440.919,
+          "peak_kib": 105.9
+        },
+        "topology": {
+          "median_ms": 32.082,
+          "peak_kib": 552.3
+        },
+        "network_calculation": {
+          "median_ms": 56.38,
+          "peak_kib": 400.2
+        },
+        "configuration_planning": {
+          "median_ms": 69.457,
+          "peak_kib": 1508.0
+        },
+        "validation": {
+          "median_ms": 199.389,
+          "peak_kib": 398.8
+        }
+      }
+    },
+    {
+      "devices": 500,
+      "ir_bytes": 498058,
+      "stages": {
+        "json_parse": {
+          "median_ms": 42.182,
+          "peak_kib": 1737.1
+        },
+        "ir_validation": {
+          "median_ms": 893.442,
+          "peak_kib": 211.1
+        },
+        "topology": {
+          "median_ms": 65.411,
+          "peak_kib": 1149.6
+        },
+        "network_calculation": {
+          "median_ms": 187.999,
+          "peak_kib": 807.7
+        },
+        "configuration_planning": {
+          "median_ms": 131.531,
+          "peak_kib": 3032.5
+        },
+        "validation": {
+          "median_ms": 692.83,
+          "peak_kib": 810.9
+        }
+      }
+    },
+    {
+      "devices": 1000,
+      "ir_bytes": 997682,
+      "stages": {
+        "json_parse": {
+          "median_ms": 85.891,
+          "peak_kib": 3491.3
+        },
+        "ir_validation": {
+          "median_ms": 1744.316,
+          "peak_kib": 424.5
+        },
+        "topology": {
+          "median_ms": 139.482,
+          "peak_kib": 2236.5
+        },
+        "network_calculation": {
+          "median_ms": 1242.841,
+          "peak_kib": 1625.2
+        },
+        "configuration_planning": {
+          "median_ms": 296.525,
+          "peak_kib": 6083.7
+        },
+        "validation": {
+          "median_ms": 2565.655,
+          "peak_kib": 1699.2
+        }
+      }
+    }
+  ]
+}

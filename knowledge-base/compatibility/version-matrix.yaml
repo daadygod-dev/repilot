@@ -1,0 +1,56 @@
+# Do not interpret family support as proof that every minor/patch release works.
+# Add rows as exact releases are tested. Status values: verified, documented,
+# unsupported, unknown, not_tested.
+packet_tracer_versions:
+  - version: "8.2.2"
+    family: "8.x"
+    lifecycle_note: "Legacy 8.x target; verify current availability and support policy."
+    overall_status: "not_tested"
+    outputs:
+      pkt:
+        status: "not_tested"
+        evidence: []
+      pka:
+        status: "not_tested"
+        evidence: []
+    evidence: []
+  - version: "9.0.0"
+    family: "9.x"
+    overall_status: "not_tested"
+    outputs:
+      pkt:
+        status: "not_tested"
+        evidence: []
+      pka:
+        status: "not_tested"
+        evidence: []
+    evidence: []
+  - version: "9.0.1"
+    family: "9.x"
+    overall_status: "not_tested"
+    outputs:
+      pkt:
+        status: "not_tested"
+        evidence: []
+      pka:
+        status: "not_tested"
+        evidence: []
+    evidence: []
+
+compatibility_dimensions:
+  - device_presence
+  - interface_inventory
+  - module_support
+  - protocol_feature_support
+  - cli_command_support
+  - pkt_open_and_save
+  - pka_open_and_assessment
+  - simulation_behavior
+
+rules:
+  - "Never mark all 8.x or all 9.x releases verified from one tested release."
+  - "Record exact version, OS, device model, feature and test fixture."
+  - "A file opening successfully does not prove functional correctness."
+  - "Unknown or untested features are blocked from automatic generation."
+  - "Maintain separate results for .pkt and .pka."
+  - "A verified status requires at least one evidence reference."

@@ -1,0 +1,81 @@
+# Security, WAN and interconnection device catalogue records.
+- device_id: PT-ASA-GENERIC
+  display_name: "ASA security appliance device category"
+  packet_tracer_model: "unknown"
+  category: security_appliance
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "ASA devices are listed as a device category."
+  notes: "Model, interface roles, ACL/NAT/IPS feature support must be captured. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]
+- device_id: PT-DSL-CABLE-MODEM-GENERIC
+  display_name: "DSL/cable modem device category"
+  packet_tracer_model: "unknown"
+  category: modem
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "DSL/cable modems are listed as a device category."
+  notes: "WAN encapsulation and interface support must be captured. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]
+- device_id: PT-CLOUD-GENERIC
+  display_name: "Cloud/WAN emulation device category"
+  packet_tracer_model: "unknown"
+  category: cloud
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Clouds are listed as a device category."
+  notes: "Frame Relay/PPP/HDLC modeling and per-interface support must be captured; several WAN protocols have modeling limitations. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]
+- device_id: PT-HUB-GENERIC
+  display_name: "Hub device category"
+  packet_tracer_model: "unknown"
+  category: hub
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Hubs are listed as a device category."
+  notes: "Port count and collision behavior must be captured; CSMA/CD has substantial modeling limitations. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]
+- device_id: PT-BRIDGE-GENERIC
+  display_name: "Bridge device category"
+  packet_tracer_model: "unknown"
+  category: bridge
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Bridges are listed as a device category."
+  notes: "Port count and STP behavior must be captured. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]

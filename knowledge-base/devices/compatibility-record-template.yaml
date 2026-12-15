@@ -1,0 +1,23 @@
+device:
+  device_id: "vendor-model-unique-id"
+  display_name: "Exact name shown in Packet Tracer"
+  category: "router"
+  packet_tracer_versions:
+    "8.2.2":
+      presence: "unknown"
+      interfaces: []
+      modules: []
+      features: {}
+      tests: []
+    "9.0.0":
+      presence: "unknown"
+      interfaces: []
+      modules: []
+      features: {}
+      tests: []
+    "9.0.1":
+      presence: "unknown"
+      interfaces: []
+      modules: []
+      features: {}
+      tests: []

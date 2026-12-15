@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://packet-tracer-generator.local/app-core/observation-event.schema.json",
+  "title": "Observation event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "job_id",
+    "correlation_id",
+    "stage",
+    "status",
+    "timestamp"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "job_id": {"type": "string", "minLength": 1},
+    "correlation_id": {"type": "string", "minLength": 1},
+    "stage": {
+      "enum": ["requirements", "ir_compile", "ir_validation", "topology", "network_planning", "configuration", "validation", "export"]
+    },
+    "status": {"enum": ["started", "completed", "failed", "blocked"]},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "duration_ms": {"type": ["number", "null"], "minimum": 0},
+    "details": {"type": "object", "additionalProperties": true}
+  },
+  "additionalProperties": false
+}

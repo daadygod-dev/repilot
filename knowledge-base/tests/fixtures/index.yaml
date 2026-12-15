@@ -1,0 +1,52 @@
+# Fixture index.
+# Expected outcomes are declarative specifications. Only rules listed in
+# reference_validators are executed by tests/qa/run_kb_checks.py.
+fixtures:
+  - file: tests/fixtures/topology-valid.json
+    schema: schemas/topology.schema.json
+    expected:
+      TOP-001: pass
+      TOP-003: pass
+      TOP-004: pass
+      IP-003: pass
+  - file: tests/fixtures/topology-broken-endpoint.json
+    schema: schemas/topology.schema.json
+    expected:
+      TOP-001: fail
+      TOP-003: pass
+      TOP-004: pass
+      IP-003: pass
+  - file: tests/fixtures/topology-duplicate-ids.json
+    schema: schemas/topology.schema.json
+    expected:
+      TOP-001: pass
+      TOP-003: fail
+      TOP-004: pass
+      IP-003: pass
+  - file: tests/fixtures/topology-overlap.json
+    schema: schemas/topology.schema.json
+    expected:
+      TOP-001: pass
+      TOP-003: pass
+      TOP-004: pass
+      IP-003: fail
+  - file: tests/fixtures/ip-001-cases.json
+    schema: null
+    expected:
+      IP-001: per_case
+
+reference_validators:
+  - TOP-001
+  - TOP-003
+  - TOP-004
+  - IP-003
+  - IP-001
+
+# IR fixtures are checked for schema validity (valid one) and referential
+# integrity (both). They are not exported.
+ir_fixtures:
+  - {file: tests/fixtures/ir-minimal-valid.json, schema: schemas/generation-ir.schema.json, expected_references: pass}
+  - {file: tests/fixtures/ir-invalid-dangling-link.json, schema: null, expected_references: fail}
+
+commercial_fixtures:
+  - {file: tests/fixtures/exporter-result-blocked.json, schema: schemas/exporter-result.schema.json}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://packet-tracer-generator.local/schemas/usage-ledger.schema.json",
+  "title": "Usage ledger",
+  "description": "Append-only credit ledger. Entries are never updated or deleted; corrections are new adjustment entries. balance_after must equal the previous balance plus amount.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entry_id",
+          "account_id",
+          "type",
+          "amount",
+          "balance_after",
+          "occurred_at",
+          "idempotency_key"
+        ],
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "account_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "grant",
+              "reserve",
+              "consume",
+              "refund",
+              "reset",
+              "adjustment",
+              "expire"
+            ]
+          },
+          "amount": {
+            "type": "integer",
+            "description": "Signed credit delta. reserve is negative; grant, refund, reset and expire are positive; consume is zero because the debit happened at reserve time."
+          },
+          "balance_after": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reservation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "period_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

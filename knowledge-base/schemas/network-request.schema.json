@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Network request",
+  "type": "object",
+  "required": [
+    "request_id",
+    "scope",
+    "requirements",
+    "open_questions",
+    "compatibility_constraints"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "const": "packet-tracer"
+    },
+    "target_packet_tracer_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "description",
+          "priority"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "must",
+              "should",
+              "optional"
+            ]
+          },
+          "evidence_status": {
+            "enum": [
+              "verified",
+              "documented",
+              "unsupported",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compatibility_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requested_output": {
+      "enum": [
+        "pkt",
+        "pka",
+        "both"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,33 @@
+# End-device catalogue records.
+- device_id: PT-PC-DESKTOP-GENERIC
+  display_name: "Desktop PC host device category"
+  packet_tracer_model: "unknown"
+  category: pc
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Hosts include Server, Desktop and Laptop in the official help."
+  notes: "NIC inventory and supported client software must be captured. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]
+- device_id: PT-LAPTOP-GENERIC
+  display_name: "Laptop host device category"
+  packet_tracer_model: "unknown"
+  category: laptop
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Laptops are listed among hosts."
+  notes: "Wireless/wired NIC support must be captured per release. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]

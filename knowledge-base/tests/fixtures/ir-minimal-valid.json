@@ -1,0 +1,117 @@
+{
+  "ir_version": "1.0",
+  "generation_id": "GEN-FIX-001",
+  "target": {
+    "packet_tracer_version": "9.0.1",
+    "output_formats": ["pkt"],
+    "compatibility_profile_id": "CP-9.0.1"
+  },
+  "request": {
+    "request_id": "REQ-FIX-001",
+    "requirements_ref": "REQ-OBJ-FIX-001",
+    "assumptions": ["Synthetic fixture for schema validation only"],
+    "open_questions": []
+  },
+  "sites": [
+    {"id": "SITE-1", "name": "HQ", "location": null}
+  ],
+  "devices": [
+    {
+      "id": "D1",
+      "site_id": "SITE-1",
+      "catalogue_id": "PT-PC-DESKTOP-GENERIC",
+      "display_name": "PC1",
+      "role": "pc",
+      "model_name": null,
+      "interfaces": [
+        {
+          "id": "D1-Fa0",
+          "name": "Fa0",
+          "media": "copper",
+          "mode": "access",
+          "ipv4": {"address": "192.0.2.10", "prefix_length": 24},
+          "vlan_id": 10,
+          "connected_link_id": "L1",
+          "module_id": null,
+          "compatibility_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "site_id": "SITE-1",
+      "catalogue_id": "PT-SWITCH-GENERIC",
+      "display_name": "SW1",
+      "role": "switch",
+      "model_name": null,
+      "interfaces": [
+        {
+          "id": "D2-Fa0/1",
+          "name": "Fa0/1",
+          "media": "copper",
+          "mode": "access",
+          "ipv4": null,
+          "vlan_id": 10,
+          "connected_link_id": "L1",
+          "module_id": null,
+          "compatibility_status": "unknown"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "L1",
+      "a_device": "D1",
+      "a_interface": "D1-Fa0",
+      "b_device": "D2",
+      "b_interface": "D2-Fa0/1",
+      "media": "copper",
+      "link_type": "ethernet"
+    }
+  ],
+  "segments": [
+    {
+      "id": "S1",
+      "name": "vlan10",
+      "kind": "vlan",
+      "vlan_id": 10,
+      "ipv4_prefix": "192.0.2.0/24",
+      "ipv4_gateway": null
+    }
+  ],
+  "addressing": {
+    "ipv4_networks": [
+      {
+        "segment_id": "S1",
+        "prefix": "192.0.2.0/24",
+        "gateway": null,
+        "dhcp_range": null,
+        "exclusions": []
+      }
+    ]
+  },
+  "services": {
+    "dhcp_pools": [],
+    "nat_rules": [],
+    "acls": [],
+    "routing": {"static_routes": [], "ospf_processes": []},
+    "wireless": []
+  },
+  "validation": {
+    "report_id": "VAL-FIX-001",
+    "status": "pass_with_warnings",
+    "blocking_rule_ids": [],
+    "findings_count": 1
+  },
+  "commercial": {
+    "entitlement_decision_id": "ENTDEC-FIX-001",
+    "credit_reservation_id": null
+  },
+  "provenance": {
+    "created_at": "2026-12-15T00:00:00Z",
+    "generator": "qa-fixture",
+    "source_llm_provider": null,
+    "notes": ["Synthetic fixture for schema validation only; not a generated network."]
+  }
+}

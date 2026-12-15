@@ -1,0 +1,818 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://packet-tracer-generator.local/schemas/generation-ir.schema.json",
+  "title": "Generation intermediate representation",
+  "description": "Provider-independent IR between approved network design and Packet Tracer export. See docs/intermediate-representation-spec.md.",
+  "type": "object",
+  "required": [
+    "ir_version",
+    "generation_id",
+    "target",
+    "request",
+    "sites",
+    "devices",
+    "links",
+    "segments",
+    "addressing",
+    "services",
+    "validation",
+    "commercial",
+    "provenance"
+  ],
+  "properties": {
+    "ir_version": {
+      "const": "1.0"
+    },
+    "generation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "packet_tracer_version",
+        "output_formats",
+        "compatibility_profile_id"
+      ],
+      "properties": {
+        "packet_tracer_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "output_formats": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "pkt",
+              "pka"
+            ]
+          }
+        },
+        "compatibility_profile_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "request_id",
+        "requirements_ref",
+        "assumptions",
+        "open_questions"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirements_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "devices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "site_id",
+          "catalogue_id",
+          "display_name",
+          "role",
+          "model_name",
+          "interfaces"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "site_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "catalogue_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "router",
+              "switch",
+              "multilayer_switch",
+              "access_point",
+              "wireless_router",
+              "server",
+              "pc",
+              "laptop",
+              "hub",
+              "bridge",
+              "cloud",
+              "modem",
+              "security_appliance",
+              "other"
+            ]
+          },
+          "model_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "media",
+                "mode",
+                "ipv4",
+                "vlan_id",
+                "connected_link_id",
+                "module_id",
+                "compatibility_status"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "media": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mode": {
+                  "enum": [
+                    "routed",
+                    "access",
+                    "trunk",
+                    "unused"
+                  ]
+                },
+                "ipv4": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "address",
+                    "prefix_length"
+                  ],
+                  "properties": {
+                    "address": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "prefix_length": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 32
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "vlan_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 4094
+                },
+                "connected_link_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "module_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "compatibility_status": {
+                  "enum": [
+                    "verified",
+                    "documented",
+                    "unsupported",
+                    "unknown",
+                    "not_tested"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "a_device",
+          "a_interface",
+          "b_device",
+          "b_interface",
+          "media",
+          "link_type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "a_device": {
+            "type": "string",
+            "minLength": 1
+          },
+          "a_interface": {
+            "type": "string",
+            "minLength": 1
+          },
+          "b_device": {
+            "type": "string",
+            "minLength": 1
+          },
+          "b_interface": {
+            "type": "string",
+            "minLength": 1
+          },
+          "media": {
+            "type": "string",
+            "minLength": 1
+          },
+          "link_type": {
+            "enum": [
+              "ethernet",
+              "serial",
+              "wireless",
+              "console",
+              "other"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "vlan_id",
+          "ipv4_prefix",
+          "ipv4_gateway"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "vlan",
+              "subnet",
+              "wan",
+              "other"
+            ]
+          },
+          "vlan_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 4094
+          },
+          "ipv4_prefix": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ipv4_gateway": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "addressing": {
+      "type": "object",
+      "required": [
+        "ipv4_networks"
+      ],
+      "properties": {
+        "ipv4_networks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "segment_id",
+              "prefix",
+              "gateway",
+              "dhcp_range",
+              "exclusions"
+            ],
+            "properties": {
+              "segment_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "prefix": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gateway": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dhcp_range": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "exclusions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "services": {
+      "type": "object",
+      "required": [
+        "dhcp_pools",
+        "nat_rules",
+        "acls",
+        "routing",
+        "wireless"
+      ],
+      "properties": {
+        "dhcp_pools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "pool_id",
+              "segment_id",
+              "server_device_id",
+              "network",
+              "mask",
+              "gateway",
+              "dns_servers",
+              "range_start",
+              "range_end",
+              "lease_seconds"
+            ],
+            "properties": {
+              "pool_id": {
+                "type": "string"
+              },
+              "segment_id": {
+                "type": "string"
+              },
+              "server_device_id": {
+                "type": "string"
+              },
+              "network": {
+                "type": "string"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "gateway": {
+                "type": "string"
+              },
+              "dns_servers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "range_start": {
+                "type": "string"
+              },
+              "range_end": {
+                "type": "string"
+              },
+              "lease_seconds": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "nat_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rule_id",
+              "device_id",
+              "type",
+              "inside_interface_id",
+              "outside_interface_id",
+              "match_acl_id",
+              "public_pool",
+              "compatibility_status"
+            ],
+            "properties": {
+              "rule_id": {
+                "type": "string"
+              },
+              "device_id": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "static",
+                  "dynamic",
+                  "overload"
+                ]
+              },
+              "inside_interface_id": {
+                "type": "string"
+              },
+              "outside_interface_id": {
+                "type": "string"
+              },
+              "match_acl_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "public_pool": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compatibility_status": {
+                "enum": [
+                  "verified",
+                  "documented",
+                  "unsupported",
+                  "unknown",
+                  "not_tested"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "acls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "acl_id",
+              "device_id",
+              "type",
+              "application_interface_id",
+              "direction",
+              "rules",
+              "compatibility_status"
+            ],
+            "properties": {
+              "acl_id": {
+                "type": "string"
+              },
+              "device_id": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "standard",
+                  "extended",
+                  "named"
+                ]
+              },
+              "application_interface_id": {
+                "type": "string"
+              },
+              "direction": {
+                "enum": [
+                  "in",
+                  "out"
+                ]
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compatibility_status": {
+                "enum": [
+                  "verified",
+                  "documented",
+                  "unsupported",
+                  "unknown",
+                  "not_tested"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "routing": {
+          "type": "object",
+          "required": [
+            "static_routes",
+            "ospf_processes"
+          ],
+          "properties": {
+            "static_routes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "route_id",
+                  "device_id",
+                  "destination",
+                  "next_hop",
+                  "admin_distance"
+                ],
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  },
+                  "device_id": {
+                    "type": "string"
+                  },
+                  "destination": {
+                    "type": "string"
+                  },
+                  "next_hop": {
+                    "type": "string"
+                  },
+                  "admin_distance": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "ospf_processes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "process_id",
+                  "device_id",
+                  "router_id",
+                  "areas",
+                  "passive_interface_ids"
+                ],
+                "properties": {
+                  "process_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "device_id": {
+                    "type": "string"
+                  },
+                  "router_id": {
+                    "type": "string"
+                  },
+                  "areas": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "passive_interface_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "wireless": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ssid_id",
+              "ssid",
+              "security",
+              "vlan_id",
+              "access_point_id",
+              "guest"
+            ],
+            "properties": {
+              "ssid_id": {
+                "type": "string"
+              },
+              "ssid": {
+                "type": "string"
+              },
+              "security": {
+                "type": "string"
+              },
+              "vlan_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "access_point_id": {
+                "type": "string"
+              },
+              "guest": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "report_id",
+        "status",
+        "blocking_rule_ids",
+        "findings_count"
+      ],
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "pass_with_warnings",
+            "fail"
+          ]
+        },
+        "blocking_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "findings_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "commercial": {
+      "type": "object",
+      "required": [
+        "entitlement_decision_id",
+        "credit_reservation_id"
+      ],
+      "properties": {
+        "entitlement_decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "credit_reservation_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "created_at",
+        "generator",
+        "source_llm_provider",
+        "notes"
+      ],
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "generator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_llm_provider": {
+          "const": null
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

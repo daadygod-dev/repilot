@@ -1,0 +1,18 @@
+schema_version: "1.0"
+description: >
+  Server-side feature entitlement contract. Plan labels and billing-provider
+  identifiers are configurable and must not be trusted when supplied by clients.
+features:
+  pkt_generation:
+    output_format: pkt
+    default_tier: free
+    required_entitlement: pkt_generation
+  pka_generation:
+    output_format: pka
+    default_tier: upgraded
+    required_entitlement: pka_generation
+api_errors:
+  missing_entitlement:
+    code: PLAN_UPGRADE_REQUIRED
+    http_status: 403
+    retryable_after_entitlement_change: true

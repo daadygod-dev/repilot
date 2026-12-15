@@ -1,0 +1,48 @@
+# File-format compatibility matrix.
+# Documents what is known about .pkt/.pka files per exact Packet Tracer version.
+# No row is verified; the serializer is a separate engineering milestone.
+file_formats:
+  pkt:
+    description: "Packet Tracer network simulation file."
+    producer: "Cisco Packet Tracer"
+    serializer_status: "not_implemented"
+  pka:
+    description: "Packet Tracer activity file containing multiple .pkt networks (initial and answer networks) plus activity instructions and assessment configuration."
+    producer: "Cisco Packet Tracer Activity Wizard"
+    serializer_status: "not_implemented"
+
+versions:
+  - version: "8.2.2"
+    pkt_open: "not_tested"
+    pkt_save: "not_tested"
+    pka_open: "not_tested"
+    pka_assessment: "not_tested"
+    backward_compatibility: "documented_limited"
+    forward_compatibility: "documented_unsupported"
+    evidence: []
+  - version: "9.0.0"
+    pkt_open: "not_tested"
+    pkt_save: "not_tested"
+    pka_open: "not_tested"
+    pka_assessment: "not_tested"
+    backward_compatibility: "documented_limited"
+    forward_compatibility: "documented_unsupported"
+    evidence: []
+  - version: "9.0.1"
+    pkt_open: "not_tested"
+    pkt_save: "not_tested"
+    pka_open: "not_tested"
+    pka_assessment: "not_tested"
+    backward_compatibility: "documented_limited"
+    forward_compatibility: "documented_unsupported"
+    evidence: []
+
+rules:
+  - "Forward compatibility of save files is not supported: a newer file may not open in an older release."
+  - "Backward compatibility is limited and not guaranteed, especially for scripted or web-content devices."
+  - "Opening a file does not prove the network behaves correctly."
+  - "Record the producing version and the opening version separately."
+  - "Initial and answer networks of a .pka must be tracked separately."
+
+sources:
+  - SRC-PT-FAQ-001

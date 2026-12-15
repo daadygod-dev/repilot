@@ -1,0 +1,33 @@
+# Wireless device catalogue records.
+- device_id: PT-ACCESS-POINT-GENERIC
+  display_name: "Wireless access point device category"
+  packet_tracer_model: "unknown"
+  category: access_point
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Wireless access points are listed as a device category."
+  notes: "SSID count, security modes, bands and uplink behavior must be captured. 802.11 a/b/g/n carries substantial modeling limitations. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]
+- device_id: PT-WIRELESS-ROUTER-GENERIC
+  display_name: "Wireless router device category"
+  packet_tracer_model: "unknown"
+  category: wireless_router
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Wireless routers are listed as a device category."
+  notes: "Routing, DHCP, NAT and wireless feature support per model must be captured. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]

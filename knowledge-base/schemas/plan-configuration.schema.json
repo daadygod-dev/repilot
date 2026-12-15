@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://packet-tracer-generator.local/schemas/plan-configuration.schema.json",
+  "title": "Commercial plan configuration",
+  "description": "Versioned server-side plan configuration. No default allowance, cost, or price is defined by this schema; every numeric value is a product decision.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "plans"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "plans": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "plan_id",
+          "display_name",
+          "entitlements",
+          "monthly_allowance",
+          "operation_costs",
+          "reset_policy",
+          "rollover",
+          "overage_policy"
+        ],
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entitlements": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "pkt_generation",
+                "pka_generation"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "monthly_allowance": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Product decision. No default is defined."
+          },
+          "operation_costs": {
+            "type": "object",
+            "required": [
+              "pkt"
+            ],
+            "properties": {
+              "pkt": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Product decision. No default is defined."
+              },
+              "pka": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Product decision. No default is defined."
+              }
+            },
+            "additionalProperties": false
+          },
+          "reset_policy": {
+            "enum": [
+              "calendar_month",
+              "signup_anniversary"
+            ]
+          },
+          "rollover": {
+            "type": "boolean"
+          },
+          "overage_policy": {
+            "enum": [
+              "block",
+              "pay_as_you_go"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

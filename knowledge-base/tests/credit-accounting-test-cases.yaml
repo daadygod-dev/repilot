@@ -1,0 +1,90 @@
+# Credit accounting and entitlement test case specifications.
+# SYNTHETIC VALUES: the numbers below exist only to test arithmetic and state
+# transitions. They are NOT product allowances, prices or policy.
+suite: credit_accounting
+fixture_note: "Synthetic values for arithmetic only; not product policy."
+cases:
+  - id: CR-001
+    name: reserve succeeds with sufficient balance
+    covers: [reservation]
+    given: {balance: 100, cost: 10}
+    when: reserve
+    then: {reservation_status: reserved, balance_after: 90, ledger_type: reserve}
+  - id: CR-002
+    name: exhausted balance blocks generation
+    covers: [exhaustion]
+    given: {balance: 5, cost: 10}
+    when: reserve
+    then: {error: INSUFFICIENT_GENERATION_CREDITS, reservation_created: false, balance_after: 5}
+  - id: CR-003
+    name: concurrent reservations cannot overspend
+    covers: [concurrency]
+    given: {balance: 10, cost: 10, concurrent_requests: 2}
+    when: reserve_both
+    then: {successful_reservations: 1, failed_reservations: 1, balance_after: 0}
+  - id: CR-004
+    name: idempotent replay returns the same reservation
+    covers: [idempotency_replay]
+    given: {balance: 100, cost: 10, same_key: true, same_payload: true}
+    when: reserve_twice
+    then: {reservations_created: 1, balance_after: 90, same_reservation_returned: true}
+  - id: CR-005
+    name: same idempotency key with different payload is rejected
+    covers: [idempotency_conflict]
+    given: {balance: 100, cost: 10, same_key: true, same_payload: false}
+    when: reserve_twice
+    then: {error: IDEMPOTENCY_KEY_REUSE, reservations_created: 1, balance_after: 90}
+  - id: CR-006
+    name: successful job finalizes without a second debit
+    covers: [finalize_success]
+    given: {balance_after_reserve: 90, reservation_status: reserved}
+    when: job_succeeds
+    then: {reservation_status: consumed, balance_after: 90, ledger_type: consume, ledger_amount: 0}
+  - id: CR-007
+    name: failed job refunds the reservation
+    covers: [refund_failure]
+    given: {balance_after_reserve: 90, reservation_status: reserved}
+    when: job_fails
+    then: {reservation_status: released, balance_after: 100, ledger_type: refund}
+  - id: CR-008
+    name: duplicate failure event refunds once
+    covers: [refund_once]
+    given: {reservation_status: reserved}
+    when: job_fails_twice
+    then: {refund_entries: 1, balance_after: 100, second_event_noop: true}
+  - id: CR-009
+    name: monthly reset is idempotent per period
+    covers: [reset_idempotent]
+    given: {balance: 0, allowance: 100, period_id: "2026-12"}
+    when: run_reset_twice
+    then: {grant_entries: 1, balance_after: 100}
+  - id: CR-010
+    name: reset preserves outstanding holds
+    covers: [reset_holds]
+    given: {balance: 70, active_holds: 30, allowance: 100}
+    when: run_reset
+    then: {balance_after: 70, grant_entry: 1, holds_preserved: true}
+  - id: CR-011
+    name: ledger entries are immutable
+    covers: [ledger_immutable]
+    given: {ledger_entries: 1}
+    when: update_or_delete_entry
+    then: {error: LEDGER_IMMUTABLE, ledger_entries: 1}
+  - id: CR-012
+    name: entitlement is checked before reservation
+    covers: [entitlement_order]
+    given: {balance: 100, entitlements: [pkt_generation], requested: [pka]}
+    when: request_pka
+    then: {error: PLAN_UPGRADE_REQUIRED, reservations_created: 0, balance_after: 100}
+  - id: CR-013
+    name: client-supplied plan and balance are ignored
+    covers: [server_trust]
+    given: {server_balance: 5, client_claims: {balance: 999, pka_generation: true}, requested: [pka], cost: 10}
+    when: request_pka
+    then: {error: PLAN_UPGRADE_REQUIRED, reservations_created: 0, balance_after: 5}
+  - id: CR-014
+    name: paid entitlement with insufficient credits is denied
+    covers: [exhaustion]
+    given: {balance: 5, cost: 10, entitlements: [pkt_generation, pka_generation], requested: [pka]}
+    when: request_pka
+    then: {error: INSUFFICIENT_GENERATION_CREDITS, reservations_created: 0, balance_after: 5}

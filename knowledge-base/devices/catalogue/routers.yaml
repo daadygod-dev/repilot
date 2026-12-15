@@ -1,0 +1,19 @@
+# Router catalogue records.
+# Presence is documented at category level. Model names, interfaces, modules and
+# feature support are unknown until captured from a specific Packet Tracer release.
+- device_id: PT-ROUTER-GENERIC
+  display_name: "Router device category"
+  packet_tracer_model: "unknown"
+  category: router
+  packet_tracer_versions: []
+  compatibility_status: unknown
+  interfaces: []
+  modules: []
+  features: []
+  presence:
+    status: documented
+    source_ids: [SRC-PT-HELP-001]
+    note: "Routers are listed as a Packet Tracer device category in the official help."
+  notes: "Exact model, interface inventory and CLI feature support must be captured in the target release. Not eligible for automatic generation."
+  test_ids: []
+  source_ids: [SRC-PT-HELP-001]

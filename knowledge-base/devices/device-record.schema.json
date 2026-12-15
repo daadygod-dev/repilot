@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Packet Tracer device capability record",
+  "type": "object",
+  "required": [
+    "device_id",
+    "display_name",
+    "packet_tracer_model",
+    "category",
+    "compatibility_status",
+    "interfaces",
+    "source_ids"
+  ],
+  "properties": {
+    "device_id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "packet_tracer_model": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "router",
+        "switch",
+        "multilayer_switch",
+        "access_point",
+        "wireless_router",
+        "server",
+        "pc",
+        "laptop",
+        "hub",
+        "bridge",
+        "cloud",
+        "modem",
+        "security_appliance",
+        "printer",
+        "other"
+      ]
+    },
+    "packet_tracer_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compatibility_status": {
+      "enum": [
+        "verified",
+        "documented",
+        "unsupported",
+        "unknown"
+      ]
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "media"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "media": {
+            "type": "string"
+          },
+          "speed_mbps": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "feature_id",
+          "status"
+        ],
+        "properties": {
+          "feature_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "documented",
+              "unsupported",
+              "unknown"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "test_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "presence": {
+      "type": "object",
+      "required": [
+        "status",
+        "source_ids"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "documented",
+            "unsupported",
+            "unknown",
+            "not_tested"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "string"
+    },
+    "test_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

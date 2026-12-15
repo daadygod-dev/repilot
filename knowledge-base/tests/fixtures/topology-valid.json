@@ -1,0 +1,51 @@
+{
+  "topology_id": "TOP-FIX-VALID-001",
+  "target_packet_tracer_version": "9.0.1",
+  "devices": [
+    {
+      "id": "D1",
+      "device_id": "PT-PC-DESKTOP-GENERIC",
+      "name": "PC1",
+      "interfaces": [
+        {
+          "name": "Fa0",
+          "ipv4_address": "192.0.2.10",
+          "prefix_length": 24,
+          "vlan_id": 10
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "device_id": "PT-SWITCH-GENERIC",
+      "name": "SW1",
+      "interfaces": [
+        {
+          "name": "Fa0/1",
+          "ipv4_address": null,
+          "prefix_length": null,
+          "vlan_id": 10
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "L1",
+      "a_device": "D1",
+      "a_interface": "Fa0",
+      "b_device": "D2",
+      "b_interface": "Fa0/1",
+      "media": "copper"
+    }
+  ],
+  "segments": [
+    {
+      "id": "S1",
+      "name": "vlan10",
+      "kind": "vlan",
+      "vlan_id": 10,
+      "ipv4_prefix": "192.0.2.0/24"
+    }
+  ]
+}
