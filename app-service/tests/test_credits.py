@@ -28,6 +28,13 @@ class TestCreditLedger(ServiceTestCase):
         consume = [entry for entry in self.credits.ledger(self.user.id) if entry.type == "consume"]
         self.assertEqual(len(consume), 1)
         self.assertEqual(consume[0].amount, 0)
+        self.assertEqual(consume[0].balance_after, 70)
+        self.assertEqual(consume[0].period_id, self.credits.balance(self.user.id).period_id)
+        self.assertEqual(self.credits.commit(reservation.id).status, "consumed")
+        self.assertEqual(
+            len([entry for entry in self.credits.ledger(self.user.id) if entry.type == "consume"]),
+            1,
+        )
 
     def test_release_refunds_once(self):
         reservation = self.credits.reserve(self.user.id, 30, "k2", "h2")
@@ -72,9 +79,19 @@ class TestCreditLedger(ServiceTestCase):
         self.assertEqual(self.credits.balance(self.user.id).balance, 100)
 
     def test_adjust_cannot_go_negative(self):
-        with self.assertRaises(ValidationError):
+        before = self.credits.ledger(self.user.id)
+        with self.assertRaises(ValidationError) as caught:
             self.credits.adjust(self.user.id, -200, "a3", "too much")
+        self.assertEqual(caught.exception.code, "ADJUSTMENT_INVALID")
+        self.assertEqual(caught.exception.status_code, 422)
         self.assertEqual(self.credits.balance(self.user.id).balance, 100)
+        self.assertEqual(self.credits.ledger(self.user.id), before)
+        # An exact-zero adjustment is valid; replay must precede validation.
+        first = self.credits.adjust(self.user.id, -100, "a3", "empty balance")
+        replay = self.credits.adjust(self.user.id, -100, "a3", "empty balance")
+        self.assertEqual(replay.entry_id, first.entry_id)
+        self.assertEqual(self.credits.balance(self.user.id).balance, 0)
+        self.assertEqual(self.credits.ledger_total(self.user.id), 0)
 
     def test_manual_refund_idempotent(self):
         first = self.credits.refund(self.user.id, 15, "r1", "goodwill")

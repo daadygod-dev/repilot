@@ -224,7 +224,7 @@ class CreditService:
                 (now, reservation_id),
             )
             if cursor.rowcount == 1:
-                account = connection.execute("SELECT balance FROM credit_accounts WHERE user_id = ?", (row["user_id"],)).fetchone()
+                account = connection.execute("SELECT balance, period_id FROM credit_accounts WHERE user_id = ?", (row["user_id"],)).fetchone()
                 connection.execute(
                     "INSERT INTO credit_ledger(entry_id, user_id, reservation_id, job_id, type, amount, balance_after, idempotency_key, period_id, created_at) "
                     "VALUES (?, ?, ?, ?, 'consume', 0, ?, ?, ?, ?)",
@@ -328,10 +328,12 @@ class CreditService:
             raise ValidationError("ADJUSTMENT_INVALID", "Adjustment must be a non-zero integer")
         key = f"adj:{user_id}:{idempotency_key}"
         with self.db.transaction() as connection:
-            self._lock_account(connection, user_id)
+            account = self._lock_account(connection, user_id)
             existing = connection.execute("SELECT * FROM credit_ledger WHERE idempotency_key = ?", (key,)).fetchone()
             if existing:
                 return _ledger(existing)
+            if account["balance"] + amount < 0:
+                raise ValidationError("ADJUSTMENT_INVALID", "Adjustment would make the balance negative")
             balance_after = self._apply_balance_delta(connection, user_id, amount)
             now = isoformat()
             period = connection.execute("SELECT period_id FROM credit_accounts WHERE user_id = ?", (user_id,)).fetchone()["period_id"]

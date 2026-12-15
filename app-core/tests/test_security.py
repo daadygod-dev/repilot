@@ -27,8 +27,14 @@ class TestPathContainment(unittest.TestCase):
         self.assertEqual(caught.exception.code, "PATH_OUTSIDE_ROOT")
 
     def test_absolute_outside(self):
-        with self.assertRaises(PTGenError):
-            ensure_within_root(tempfile.gettempdir(), "C:/Windows/System32/drivers/etc/hosts")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "root"
+            root.mkdir()
+            outside = (Path(directory) / "outside.txt").resolve()
+            self.assertTrue(outside.is_absolute())
+            with self.assertRaises(PTGenError) as caught:
+                ensure_within_root(root, outside)
+            self.assertEqual(caught.exception.code, "PATH_OUTSIDE_ROOT")
 
     def test_root_itself(self):
         root = Path(tempfile.gettempdir())
